@@ -36,10 +36,47 @@ export function creerPanier(lignesInitiales = []) {
       return [...contenu.values()];
     },
 
-    // US-12 : changerQuantite(id, ecart)
-    // US-12 : retirer(id)
-    // US-12 : total()
-    // US-12 : nombreArticles()
+    // US-12 : modifier la quantité
+    changerQuantite(id, ecart) {
+      const ligne = contenu.get(id);
+
+      if (!ligne) {
+        return;
+      }
+
+      const nouvelleQuantite = ligne.quantite + ecart;
+
+      if (nouvelleQuantite <= 0) {
+        contenu.delete(id);
+      } else {
+        contenu.set(id, {
+          ...ligne,
+          quantite: nouvelleQuantite,
+        });
+      }
+    },
+
+    // US-12 : retirer un plat
+    retirer(id) {
+      contenu.delete(id);
+    },
+
+    // US-12 : calculer le prix total
+    total() {
+      return [...contenu.values()].reduce(
+        (somme, ligne) => somme + ligne.prix * ligne.quantite,
+        0,
+      );
+    },
+
+    // US-12 : calculer le nombre d'articles
+    nombreArticles() {
+      return [...contenu.values()].reduce(
+        (somme, ligne) => somme + ligne.quantite,
+        0,
+      );
+    },
+
     // US-14 : vider()
   };
 }
