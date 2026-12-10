@@ -5,7 +5,8 @@
 import "./style.css";
 
 // Décommentez les imports au fur et à mesure des user stories :
-// import { API, obtenirJSON, envoyerJSON, ErreurHttp } from "./api/client.js";
+import { API, obtenirJSON } from "./api/client.js";
+// import { envoyerJSON, ErreurHttp } from "./api/client.js";
 // import { listerCategories, filtrerParCategorie, trierPlats } from "./metier/carte.js";
 // import { creerPanier } from "./metier/panier.js";
 // import { sauvegarderPanier, chargerPanier } from "./metier/stockage.js";
@@ -87,3 +88,12 @@ import "./style.css";
 // ---------------------------------------------------------------------------
 // chargerCarte();
 // rafraichirPanier();
+
+// US-03 : vérifier la connexion au serveur
+obtenirJSON(`${API}/plats`)
+  .then((plats) => {
+    console.log(plats);
+  })
+  .catch((erreur) => {
+    console.error(erreur);
+  });
