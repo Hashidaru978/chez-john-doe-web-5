@@ -13,7 +13,7 @@ import {
   trierPlats,
 } from "./metier/carte.js";
 import { creerPanier } from "./metier/panier.js";
-// import { sauvegarderPanier, chargerPanier } from "./metier/stockage.js";
+import { sauvegarderPanier, chargerPanier } from "./metier/stockage.js";
 import * as uiCarte from "./ui/carte.js";
 import * as uiPanier from "./ui/panier.js";
 
@@ -23,9 +23,7 @@ import * as uiPanier from "./ui/panier.js";
 let plats = []; // la carte complète, telle que reçue du serveur
 const stocks = new Map(); // id → quantité (US-08)
 let idsRecherche = null; // résultats de la recherche (US-09)
-const panier = creerPanier(); // US-11
-
-// US-13 : creerPanier(chargerPanier())
+const panier = creerPanier(chargerPanier()); // US-13
 
 // ---------------------------------------------------------------------------
 // US-04 et US-05 : charger la carte
@@ -194,6 +192,9 @@ function rafraichirPanier() {
     panier.total(),
     panier.nombreArticles(),
   );
+
+  // US-13 : sauvegarder le panier
+  sauvegarderPanier(panier.lignes());
 }
 
 uiPanier.listeLignes.addEventListener("click", (evenement) => {
