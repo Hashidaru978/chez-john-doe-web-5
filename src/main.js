@@ -104,11 +104,19 @@ async function chargerStocks() {
 }
 
 // ---------------------------------------------------------------------------
-// US-09 : la recherche
+// US-09 et US-10 : la recherche
 // ---------------------------------------------------------------------------
+
+let controleur = null;
 
 async function rechercherPlats() {
   const texte = uiCarte.champRecherche.value.trim();
+
+  // US-10 : annuler la recherche précédente
+  if (controleur !== null) {
+    controleur.abort();
+    controleur = null;
+  }
 
   if (texte.length < 2) {
     idsRecherche = null;
@@ -117,16 +125,31 @@ async function rechercherPlats() {
     return;
   }
 
+  // US-10 : créer un contrôleur pour la nouvelle recherche
+  controleur = new AbortController();
+
+  const signal = controleur.signal;
+
   try {
     const resultats = await obtenirJSON(
       `${API}/recherche?q=${encodeURIComponent(texte)}`,
+      { signal },
     );
+
+    if (signal.aborted) {
+      return;
+    }
 
     idsRecherche = new Set(resultats.resultats.map((plat) => plat.id));
 
     uiCarte.effacerEtat();
     rafraichirCarte();
   } catch (erreur) {
+    // US-10 : ignorer les recherches annulées
+    if (erreur.name === "AbortError" || signal.aborted) {
+      return;
+    }
+
     console.error(erreur);
 
     uiCarte.afficherErreur(
@@ -137,9 +160,6 @@ async function rechercherPlats() {
 }
 
 uiCarte.champRecherche.addEventListener("input", rechercherPlats);
-
-// US-10 : annuler la recherche précédente avec AbortController.
-// let controleur = null;
 
 // ---------------------------------------------------------------------------
 // US-11 : le bouton « Ajouter » de chaque plat
