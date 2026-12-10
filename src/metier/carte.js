@@ -16,8 +16,6 @@ export function listerCategories(plats) {
 }
 
 // US-06 : filtrerParCategorie(plats, categorie)
-// Renvoie tous les plats si categorie vaut "toutes",
-// sinon seulement ceux de cette catégorie.
 
 export function filtrerParCategorie(plats, categorie) {
   if (categorie === "toutes") {
@@ -29,8 +27,21 @@ export function filtrerParCategorie(plats, categorie) {
 
 // ---------------------------------------------------------------------------
 // US-07 : trierPlats(plats, critere)
-//   critere vaut "prix-croissant", "prix-decroissant", "nom" ou "" (pas de tri).
-//   Renvoie un NOUVEAU tableau : copiez avant de trier ([...plats] ou toSorted).
-//   Pour les noms : a.nom.localeCompare(b.nom).
-//
-// export function trierPlats(plats, critere) { … }
+
+export function trierPlats(plats, critere) {
+  const copie = [...plats];
+
+  if (critere === "prix-croissant") {
+    return copie.sort((a, b) => a.prix - b.prix);
+  }
+
+  if (critere === "prix-decroissant") {
+    return copie.sort((a, b) => b.prix - a.prix);
+  }
+
+  if (critere === "nom") {
+    return copie.sort((a, b) => a.nom.localeCompare(b.nom));
+  }
+
+  return copie;
+}
