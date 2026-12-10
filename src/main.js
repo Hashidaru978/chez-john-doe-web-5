@@ -12,7 +12,7 @@ import {
   filtrerParCategorie,
   trierPlats,
 } from "./metier/carte.js";
-// import { creerPanier } from "./metier/panier.js";
+import { creerPanier } from "./metier/panier.js";
 // import { sauvegarderPanier, chargerPanier } from "./metier/stockage.js";
 import * as uiCarte from "./ui/carte.js";
 // import * as uiPanier from "./ui/panier.js";
@@ -23,7 +23,9 @@ import * as uiCarte from "./ui/carte.js";
 let plats = []; // la carte complète, telle que reçue du serveur
 const stocks = new Map(); // id → quantité (US-08)
 let idsRecherche = null; // résultats de la recherche (US-09)
-// const panier = creerPanier(); // US-11 ; US-13 : creerPanier(chargerPanier())
+const panier = creerPanier(); // US-11
+
+// US-13 : creerPanier(chargerPanier())
 
 // ---------------------------------------------------------------------------
 // US-04 et US-05 : charger la carte
@@ -112,7 +114,6 @@ let controleur = null;
 async function rechercherPlats() {
   const texte = uiCarte.champRecherche.value.trim();
 
-  // US-10 : annuler la recherche précédente
   if (controleur !== null) {
     controleur.abort();
     controleur = null;
@@ -125,7 +126,6 @@ async function rechercherPlats() {
     return;
   }
 
-  // US-10 : créer un contrôleur pour la nouvelle recherche
   controleur = new AbortController();
 
   const signal = controleur.signal;
@@ -145,7 +145,6 @@ async function rechercherPlats() {
     uiCarte.effacerEtat();
     rafraichirCarte();
   } catch (erreur) {
-    // US-10 : ignorer les recherches annulées
     if (erreur.name === "AbortError" || signal.aborted) {
       return;
     }
@@ -163,10 +162,26 @@ uiCarte.champRecherche.addEventListener("input", rechercherPlats);
 
 // ---------------------------------------------------------------------------
 // US-11 : le bouton « Ajouter » de chaque plat
-//   Un seul écouteur sur la liste (délégation) : on retrouve le bouton cliqué avec
-//   evenement.target.closest("button[data-id]")
+// Un seul écouteur sur la liste (délégation d'événements).
 // ---------------------------------------------------------------------------
-// uiCarte.liste.addEventListener("click", (evenement) => { … });
+
+uiCarte.liste.addEventListener("click", (evenement) => {
+  const bouton = evenement.target.closest("button[data-id]");
+
+  if (!bouton || bouton.disabled) {
+    return;
+  }
+
+  const id = bouton.dataset.id;
+
+  const plat = plats.find((p) => p.id === id);
+
+  if (plat) {
+    panier.ajouter(plat);
+
+    console.log(panier.lignes());
+  }
+});
 
 // ---------------------------------------------------------------------------
 // US-12 : les boutons + / − / ✕ du panier (délégation, avec data-action)
