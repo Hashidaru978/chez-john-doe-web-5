@@ -50,13 +50,13 @@ node serveur/serveur.js
 Il répond sur <http://localhost:3000/api>. Chaque requête s'affiche dans son terminal ;
 une requête annulée apparaît avec ⛔.
 
-| Route | Réponse |
-| --- | --- |
-| `GET /api/plats` | La carte : `[{ id, nom, categorie, prix, disponible, epice }]` |
-| `GET /api/stock/:id` | `{ platId, quantite }` (≈ 0,8 s) ; 0 si le plat n'est pas disponible |
-| `GET /api/recherche?q=…` | `{ q, resultats: [{ id, nom, prix }] }` ; plus `q` est court, plus c'est lent |
-| `POST /api/commandes` | Corps `{ client, lignes: [{ platId, quantite }] }` → 201 et la commande créée (avec son `id`), ou 400 avec `{ erreur, details: [...] }` |
-| `GET /api/instable?echecs=2` | Échoue (503) les 2 premières fois, puis réussit (bonus B-1) |
-| `GET /api/lent?ms=6000` | Répond après 6 s (bonus B-2) |
+| Route                        | Réponse                                                                                                                                 |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/plats`             | La carte : `[{ id, nom, categorie, prix, disponible, epice }]`                                                                          |
+| `GET /api/stock/:id`         | `{ platId, quantite }` (≈ 0,8 s) ; 0 si le plat n'est pas disponible                                                                    |
+| `GET /api/recherche?q=…`     | `{ q, resultats: [{ id, nom, prix }] }` ; plus `q` est court, plus c'est lent                                                           |
+| `POST /api/commandes`        | Corps `{ client, lignes: [{ platId, quantite }] }` → 201 et la commande créée (avec son `id`), ou 400 avec `{ erreur, details: [...] }` |
+| `GET /api/instable?echecs=2` | Échoue (503) les 2 premières fois, puis réussit (bonus B-1)                                                                             |
+| `GET /api/lent?ms=6000`      | Répond après 6 s (bonus B-2)                                                                                                            |
 
 Les prix sont en **francs CFA**.
