@@ -10,9 +10,9 @@ export const selectCategorie = document.querySelector("#filtre-categorie");
 export const selectTri = document.querySelector("#tri");
 
 // ---------------------------------------------------------------------------
-// US-04 : afficherPlats(plats)
+// US-04 et US-08 : afficherPlats(plats, stocks)
 
-export function afficherPlats(plats) {
+export function afficherPlats(plats, stocks) {
   liste.innerHTML = "";
 
   for (const plat of plats) {
@@ -21,21 +21,36 @@ export function afficherPlats(plats) {
     const li = document.createElement("li");
     li.className = "plat";
 
+    const quantite = stocks?.get(id);
+
+    let texteStock = "";
+
+    if (stocks?.has(id)) {
+      if (quantite === 0) {
+        texteStock = "Épuisé";
+        li.classList.add("plat--epuise");
+      } else {
+        texteStock = quantite ?? "Stock inconnu";
+
+        if (quantite !== undefined && quantite !== null) {
+          texteStock = `${quantite} disponibles`;
+        }
+      }
+    }
+
     li.innerHTML = `
       <h3 class="plat__nom">${nom}</h3>
       <span class="plat__categorie">${categorie}</span>
       <span class="plat__prix">${formaterPrix(prix)}</span>
-      <button data-id="${id}">Ajouter</button>
+      <span class="plat__stock">${texteStock}</span>
+      <button data-id="${id}" ${quantite === 0 ? "disabled" : ""}>
+        Ajouter
+      </button>
     `;
 
     liste.appendChild(li);
   }
 }
-
-// US-08 : stocks est une Map id → quantite (ou undefined si le stock n'a pas pu être chargé).
-// quantite === 0     → texte « Épuisé », classe "plat--epuise" sur le <li>, bouton disabled
-// quantite inconnue  → texte « Stock inconnu » (pensez à ??)
-// sinon              → texte « 12 disponibles »
 
 // US-09 : Si plats est vide, affichez « Aucun plat trouvé ».
 
@@ -66,7 +81,6 @@ export function effacerEtat() {
 
 // ---------------------------------------------------------------------------
 // US-06 : remplirCategories(categories)
-// Ajoute une option par catégorie dans selectCategorie.
 
 export function remplirCategories(categories) {
   selectCategorie.innerHTML =
