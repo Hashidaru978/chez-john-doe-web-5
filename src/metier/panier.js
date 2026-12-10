@@ -77,6 +77,9 @@ export function creerPanier(lignesInitiales = []) {
       );
     },
 
-    // US-14 : vider()
+    // US-14 : vider le panier
+    vider() {
+      contenu.clear();
+    },
   };
 }

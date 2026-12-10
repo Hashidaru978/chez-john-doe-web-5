@@ -45,9 +45,14 @@ export function afficherPanier(lignes, total, nombreArticles) {
 }
 
 // ---------------------------------------------------------------------------
-// US-14 et US-15 : afficherMessage(texte, type, details = [])
-//   - type vaut "succes" ou "erreur" : ajoutez la classe
-//     "message--succes" ou "message--erreur" ;
-//   - si details n'est pas vide, affichez-les dans une liste <ul> (US-15).
-//
-// export function afficherMessage(texte, type, details = []) { … }
+// US-14 : afficherMessage(texte, type)
+
+export function afficherMessage(texte, type) {
+  zoneMessage.classList.remove("message--succes", "message--erreur");
+
+  zoneMessage.textContent = texte;
+
+  zoneMessage.classList.add(`message--${type}`);
+}
+
+// US-15 : afficher les détails des erreurs dans une liste.

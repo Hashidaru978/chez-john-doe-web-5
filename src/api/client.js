@@ -5,8 +5,7 @@
 // US-16 : remplacer par import.meta.env.VITE_API_URL ?? "/api"
 export const API = "/api";
 
-// Une erreur HTTP (404, 400, 500…) : on garde le statut et les détails envoyés par le serveur.
-// (Fournie : c'est celle du sous-module 2.)
+// Une erreur HTTP (404, 400, 500…)
 export class ErreurHttp extends Error {
   constructor(statut, message, details = []) {
     super(message);
@@ -32,10 +31,15 @@ export async function obtenirJSON(url, options = {}) {
 
 // ---------------------------------------------------------------------------
 // US-14 : envoyerJSON(url, donnees, options)
-//   - envoie donnees en POST, au format JSON :
-//       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(donnees)
-//   - réutilise obtenirJSON pour la gestion des erreurs.
-//
-// export async function envoyerJSON(url, donnees, options = {}) {
-//   …
-// }
+
+export async function envoyerJSON(url, donnees, options = {}) {
+  return obtenirJSON(url, {
+    ...options,
+    method: "POST",
+    headers: {
+      ...options.headers,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(donnees),
+  });
+}

@@ -4,16 +4,19 @@
 
 import "./style.css";
 
-// Décommentez les imports au fur et à mesure des user stories :
-import { API, obtenirJSON } from "./api/client.js";
-// import { envoyerJSON, ErreurHttp } from "./api/client.js";
+import { API, obtenirJSON, envoyerJSON } from "./api/client.js";
+// import { ErreurHttp } from "./api/client.js";
+
 import {
   listerCategories,
   filtrerParCategorie,
   trierPlats,
 } from "./metier/carte.js";
+
 import { creerPanier } from "./metier/panier.js";
+
 import { sauvegarderPanier, chargerPanier } from "./metier/stockage.js";
+
 import * as uiCarte from "./ui/carte.js";
 import * as uiPanier from "./ui/panier.js";
 
@@ -182,7 +185,7 @@ uiCarte.liste.addEventListener("click", (evenement) => {
 });
 
 // ---------------------------------------------------------------------------
-// US-12 : les boutons + / − / ✕ du panier (délégation, avec data-action)
+// US-12 : les boutons + / − / ✕ du panier
 // US-13 : sauvegarder après chaque changement
 // ---------------------------------------------------------------------------
 
@@ -193,7 +196,6 @@ function rafraichirPanier() {
     panier.nombreArticles(),
   );
 
-  // US-13 : sauvegarder le panier
   sauvegarderPanier(panier.lignes());
 }
 
@@ -222,12 +224,51 @@ uiPanier.listeLignes.addEventListener("click", (evenement) => {
 });
 
 // ---------------------------------------------------------------------------
-// US-14 et US-15 : envoyer la commande
+// US-14 : envoyer la commande
 // ---------------------------------------------------------------------------
-// uiPanier.formulaire.addEventListener("submit", async (evenement) => {
-//   evenement.preventDefault();
-//   …
-// });
+
+uiPanier.formulaire.addEventListener("submit", async (evenement) => {
+  evenement.preventDefault();
+
+  if (uiPanier.boutonCommander.disabled) {
+    return;
+  }
+
+  const client = document.querySelector("#client").value.trim();
+
+  const lignes = panier.lignes().map((ligne) => ({
+    platId: ligne.id,
+    quantite: ligne.quantite,
+  }));
+
+  const donnees = {
+    client,
+    lignes,
+  };
+
+  uiPanier.boutonCommander.disabled = true;
+
+  try {
+    const commande = await envoyerJSON(`${API}/commandes`, donnees);
+
+    uiPanier.afficherMessage(
+      `Commande n° ${commande.id} enregistrée`,
+      "succes",
+    );
+
+    panier.vider();
+
+    rafraichirPanier();
+  } catch (erreur) {
+    console.error(erreur);
+
+    uiPanier.afficherMessage("Impossible d'envoyer la commande.", "erreur");
+
+    // US-15 : afficher les détails des erreurs.
+  } finally {
+    uiPanier.boutonCommander.disabled = false;
+  }
+});
 
 // ---------------------------------------------------------------------------
 // Démarrage
