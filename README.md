@@ -16,6 +16,8 @@ vérifier leur disponibilité, gérer un panier et passer commande.
 - Vite
 - ESLint
 - Prettier
+- Babel
+- Terser
 
 ## Installation
 
@@ -88,6 +90,14 @@ L'adresse de l'API peut être configurée avec la variable
 d'environnement VITE_API_URL.
 
 Par défaut, l'application utilise /api.
+
+## Compatibilité avec les anciens navigateurs
+
+Un transpileur est un outil qui transforme du JavaScript moderne
+en une version compatible avec des navigateurs plus anciens.
+Le plugin @vitejs/plugin-legacy utilise Babel pour générer cette
+version compatible lors de la construction du projet.
+Cela permet à davantage de navigateurs d'exécuter l'application.
 
 ## Structure du projet
 
