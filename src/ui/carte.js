@@ -1,5 +1,7 @@
 // L'affichage de la carte : ce fichier construit le HTML des plats.
 
+import { formaterPrix } from "../metier/carte.js";
+
 // Les éléments de la page (voir index.html). (Fournis.)
 export const liste = document.querySelector("#liste-plats");
 export const zoneEtat = document.querySelector("#etat-carte");
@@ -8,27 +10,34 @@ export const selectCategorie = document.querySelector("#filtre-categorie");
 export const selectTri = document.querySelector("#tri");
 
 // ---------------------------------------------------------------------------
-// US-04 : afficherPlats(plats, stocks = new Map())
-//   Vide la liste, puis ajoute un <li> par plat, sur ce modèle :
-//
-//     <li class="plat">
-//       <h3 class="plat__nom">Garba</h3>
-//       <span class="plat__categorie">plat</span>
-//       <span class="plat__prix">1 000 FCFA</span>
-//       <span class="plat__stock">…</span>                          (US-08)
-//       <button data-id="P01">Ajouter</button>                     (US-11)
-//     </li>
-//
-//   - Lisez chaque plat par destructuration : const { id, nom, categorie, prix } = plat;
-//   - Utilisez formaterPrix (metier/carte.js).
-//   - Si plats est vide : affichez « Aucun plat trouvé » (US-09).
-//
-//   US-08 : stocks est une Map id → quantite (ou undefined si le stock n'a pas pu être chargé).
-//     quantite === 0     → texte « Épuisé », classe "plat--epuise" sur le <li>, bouton disabled
-//     quantite inconnue  → texte « Stock inconnu »   (pensez à ??)
-//     sinon              → texte « 12 disponibles »
-//
-// export function afficherPlats(plats, stocks = new Map()) { … }
+// US-04 : afficherPlats(plats)
+
+export function afficherPlats(plats) {
+  liste.innerHTML = "";
+
+  for (const plat of plats) {
+    const { id, nom, categorie, prix } = plat;
+
+    const li = document.createElement("li");
+    li.className = "plat";
+
+    li.innerHTML = `
+      <h3 class="plat__nom">${nom}</h3>
+      <span class="plat__categorie">${categorie}</span>
+      <span class="plat__prix">${formaterPrix(prix)}</span>
+      <button data-id="${id}">Ajouter</button>
+    `;
+
+    liste.appendChild(li);
+  }
+}
+
+// US-08 : stocks est une Map id → quantite (ou undefined si le stock n'a pas pu être chargé).
+// quantite === 0     → texte « Épuisé », classe "plat--epuise" sur le <li>, bouton disabled
+// quantite inconnue  → texte « Stock inconnu » (pensez à ??)
+// sinon              → texte « 12 disponibles »
+
+// US-09 : Si plats est vide, affichez « Aucun plat trouvé ».
 
 // ---------------------------------------------------------------------------
 // US-05 : afficherChargement() / afficherErreur(message, reessayer) / effacerEtat()

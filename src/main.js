@@ -10,31 +10,27 @@ import { API, obtenirJSON } from "./api/client.js";
 // import { listerCategories, filtrerParCategorie, trierPlats } from "./metier/carte.js";
 // import { creerPanier } from "./metier/panier.js";
 // import { sauvegarderPanier, chargerPanier } from "./metier/stockage.js";
-// import * as uiCarte from "./ui/carte.js";
+import * as uiCarte from "./ui/carte.js";
 // import * as uiPanier from "./ui/panier.js";
 
 // ---------------------------------------------------------------------------
 // L'état de l'application
 // ---------------------------------------------------------------------------
-// let plats = [];              // la carte complète, telle que reçue du serveur
+let plats = []; // la carte complète, telle que reçue du serveur
 // let stocks = new Map();      // id → quantité (US-08)
 // const panier = creerPanier(); // US-11 ; US-13 : creerPanier(chargerPanier())
 
 // ---------------------------------------------------------------------------
 // US-04 et US-05 : charger la carte
 // ---------------------------------------------------------------------------
-// async function chargerCarte() {
-//   afficher « Chargement… »
-//   try {
-//     plats = await obtenirJSON(`${API}/plats`);
-//     afficher les plats            (US-06 : remplir aussi la liste des catégories)
-//     chargerStocks();              (US-08 : sans await, la carte s'affiche tout de suite)
-//   } catch (erreur) {
-//     afficher l'erreur avec un bouton « Réessayer » qui rappelle chargerCarte
-//   } finally {
-//     …
-//   }
-// }
+async function chargerCarte() {
+  plats = await obtenirJSON(`${API}/plats`);
+  uiCarte.afficherPlats(plats);
+}
+
+// US-05 : afficher le chargement et gérer les erreurs.
+// US-06 : remplir aussi la liste des catégories.
+// US-08 : chargerStocks() sans await.
 
 // ---------------------------------------------------------------------------
 // US-06 et US-07 : réafficher selon le filtre et le tri choisis
@@ -86,14 +82,5 @@ import { API, obtenirJSON } from "./api/client.js";
 // ---------------------------------------------------------------------------
 // Démarrage
 // ---------------------------------------------------------------------------
-// chargerCarte();
+chargerCarte();
 // rafraichirPanier();
-
-// US-03 : vérifier la connexion au serveur
-obtenirJSON(`${API}/plats`)
-  .then((plats) => {
-    console.log(plats);
-  })
-  .catch((erreur) => {
-    console.error(erreur);
-  });
