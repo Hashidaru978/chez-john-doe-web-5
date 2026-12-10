@@ -22,6 +22,7 @@ import * as uiCarte from "./ui/carte.js";
 // ---------------------------------------------------------------------------
 let plats = []; // la carte complète, telle que reçue du serveur
 const stocks = new Map(); // id → quantité (US-08)
+let idsRecherche = null; // résultats de la recherche (US-09)
 // const panier = creerPanier(); // US-11 ; US-13 : creerPanier(chargerPanier())
 
 // ---------------------------------------------------------------------------
@@ -61,13 +62,18 @@ async function chargerCarte() {
 }
 
 // ---------------------------------------------------------------------------
-// US-06 et US-07 : réafficher selon le filtre et le tri choisis
+// US-06, US-07 et US-09 : réafficher selon la recherche, le filtre et le tri
 // ---------------------------------------------------------------------------
 function rafraichirCarte() {
   const categorie = uiCarte.selectCategorie.value;
   const critere = uiCarte.selectTri.value;
 
-  const platsFiltres = filtrerParCategorie(plats, categorie);
+  const platsRecherche =
+    idsRecherche === null
+      ? plats
+      : plats.filter((plat) => idsRecherche.has(plat.id));
+
+  const platsFiltres = filtrerParCategorie(platsRecherche, categorie);
   const platsTries = trierPlats(platsFiltres, critere);
 
   uiCarte.afficherPlats(platsTries, stocks);
@@ -98,10 +104,42 @@ async function chargerStocks() {
 }
 
 // ---------------------------------------------------------------------------
-// US-09 et US-10 : la recherche
+// US-09 : la recherche
 // ---------------------------------------------------------------------------
+
+async function rechercherPlats() {
+  const texte = uiCarte.champRecherche.value.trim();
+
+  if (texte.length < 2) {
+    idsRecherche = null;
+    uiCarte.effacerEtat();
+    rafraichirCarte();
+    return;
+  }
+
+  try {
+    const resultats = await obtenirJSON(
+      `${API}/recherche?q=${encodeURIComponent(texte)}`,
+    );
+
+    idsRecherche = new Set(resultats.resultats.map((plat) => plat.id));
+
+    uiCarte.effacerEtat();
+    rafraichirCarte();
+  } catch (erreur) {
+    console.error(erreur);
+
+    uiCarte.afficherErreur(
+      "Impossible d'effectuer la recherche.",
+      rechercherPlats,
+    );
+  }
+}
+
+uiCarte.champRecherche.addEventListener("input", rechercherPlats);
+
+// US-10 : annuler la recherche précédente avec AbortController.
 // let controleur = null;
-// uiCarte.champRecherche.addEventListener("input", async () => { … });
 
 // ---------------------------------------------------------------------------
 // US-11 : le bouton « Ajouter » de chaque plat

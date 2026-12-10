@@ -10,10 +10,16 @@ export const selectCategorie = document.querySelector("#filtre-categorie");
 export const selectTri = document.querySelector("#tri");
 
 // ---------------------------------------------------------------------------
-// US-04 et US-08 : afficherPlats(plats, stocks)
+// US-04, US-08 et US-09 : afficherPlats(plats, stocks)
 
 export function afficherPlats(plats, stocks) {
   liste.innerHTML = "";
+
+  // US-09 : aucun résultat
+  if (plats.length === 0) {
+    liste.textContent = "Aucun plat trouvé";
+    return;
+  }
 
   for (const plat of plats) {
     const { id, nom, categorie, prix } = plat;
@@ -51,8 +57,6 @@ export function afficherPlats(plats, stocks) {
     liste.appendChild(li);
   }
 }
-
-// US-09 : Si plats est vide, affichez « Aucun plat trouvé ».
 
 // ---------------------------------------------------------------------------
 // US-05 : afficherChargement() / afficherErreur(message, reessayer) / effacerEtat()
