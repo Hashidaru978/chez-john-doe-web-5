@@ -45,14 +45,27 @@ export function afficherPanier(lignes, total, nombreArticles) {
 }
 
 // ---------------------------------------------------------------------------
-// US-14 : afficherMessage(texte, type)
+// US-14 et US-15 : afficherMessage(texte, type, details = [])
 
-export function afficherMessage(texte, type) {
+export function afficherMessage(texte, type, details = []) {
   zoneMessage.classList.remove("message--succes", "message--erreur");
 
   zoneMessage.textContent = texte;
 
   zoneMessage.classList.add(`message--${type}`);
-}
 
-// US-15 : afficher les détails des erreurs dans une liste.
+  // US-15 : afficher les détails des erreurs
+  if (details.length > 0) {
+    const ul = document.createElement("ul");
+
+    for (const detail of details) {
+      const li = document.createElement("li");
+
+      li.textContent = detail;
+
+      ul.appendChild(li);
+    }
+
+    zoneMessage.appendChild(ul);
+  }
+}

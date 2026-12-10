@@ -4,8 +4,7 @@
 
 import "./style.css";
 
-import { API, obtenirJSON, envoyerJSON } from "./api/client.js";
-// import { ErreurHttp } from "./api/client.js";
+import { API, obtenirJSON, envoyerJSON, ErreurHttp } from "./api/client.js";
 
 import {
   listerCategories,
@@ -224,7 +223,7 @@ uiPanier.listeLignes.addEventListener("click", (evenement) => {
 });
 
 // ---------------------------------------------------------------------------
-// US-14 : envoyer la commande
+// US-14 et US-15 : envoyer la commande
 // ---------------------------------------------------------------------------
 
 uiPanier.formulaire.addEventListener("submit", async (evenement) => {
@@ -262,9 +261,16 @@ uiPanier.formulaire.addEventListener("submit", async (evenement) => {
   } catch (erreur) {
     console.error(erreur);
 
-    uiPanier.afficherMessage("Impossible d'envoyer la commande.", "erreur");
-
-    // US-15 : afficher les détails des erreurs.
+    // US-15 : erreur de validation
+    if (erreur instanceof ErreurHttp && erreur.statut === 400) {
+      uiPanier.afficherMessage(erreur.message, "erreur", erreur.details);
+    } else {
+      // US-15 : erreur générale
+      uiPanier.afficherMessage(
+        "Le restaurant ne répond pas, réessayez plus tard.",
+        "erreur",
+      );
+    }
   } finally {
     uiPanier.boutonCommander.disabled = false;
   }
