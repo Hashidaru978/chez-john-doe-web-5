@@ -24,11 +24,28 @@ let plats = []; // la carte complète, telle que reçue du serveur
 // US-04 et US-05 : charger la carte
 // ---------------------------------------------------------------------------
 async function chargerCarte() {
-  plats = await obtenirJSON(`${API}/plats`);
-  uiCarte.afficherPlats(plats);
+  uiCarte.afficherChargement();
+
+  let chargementReussi = false;
+
+  try {
+    plats = await obtenirJSON(`${API}/plats`);
+    uiCarte.afficherPlats(plats);
+    chargementReussi = true;
+  } catch (erreur) {
+    console.error(erreur);
+
+    uiCarte.afficherErreur(
+      "Impossible de charger la carte. Veuillez réessayer.",
+      chargerCarte,
+    );
+  } finally {
+    if (chargementReussi) {
+      uiCarte.effacerEtat();
+    }
+  }
 }
 
-// US-05 : afficher le chargement et gérer les erreurs.
 // US-06 : remplir aussi la liste des catégories.
 // US-08 : chargerStocks() sans await.
 

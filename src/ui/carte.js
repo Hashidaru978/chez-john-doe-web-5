@@ -41,14 +41,28 @@ export function afficherPlats(plats) {
 
 // ---------------------------------------------------------------------------
 // US-05 : afficherChargement() / afficherErreur(message, reessayer) / effacerEtat()
-//   - afficherChargement : écrit « Chargement… » dans zoneEtat.
-//   - afficherErreur : écrit le message dans zoneEtat (ajoutez la classe "etat--erreur")
-//     et un bouton « Réessayer » qui appelle la fonction reessayer au clic.
-//   - effacerEtat : vide zoneEtat et retire la classe "etat--erreur".
-//
-// export function afficherChargement() { … }
-// export function afficherErreur(message, reessayer) { … }
-// export function effacerEtat() { … }
+
+export function afficherChargement() {
+  zoneEtat.classList.remove("etat--erreur");
+  zoneEtat.textContent = "Chargement…";
+}
+
+export function afficherErreur(message, reessayer) {
+  zoneEtat.classList.add("etat--erreur");
+  zoneEtat.textContent = message;
+
+  const bouton = document.createElement("button");
+  bouton.textContent = "Réessayer";
+  bouton.addEventListener("click", reessayer);
+
+  zoneEtat.appendChild(document.createElement("br"));
+  zoneEtat.appendChild(bouton);
+}
+
+export function effacerEtat() {
+  zoneEtat.textContent = "";
+  zoneEtat.classList.remove("etat--erreur");
+}
 
 // ---------------------------------------------------------------------------
 // US-06 : remplirCategories(categories)
