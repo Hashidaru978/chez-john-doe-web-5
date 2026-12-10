@@ -1,62 +1,123 @@
-# Chez John Doe — kit de départ du projet front-end (B2 DEV)
+# Chez John Doe — Commande en ligne
 
-Sous-module 3 du module JavaScript avancé : la **commande en ligne** du restaurant Chez John Doe.
-Le sujet complet (les 17 user stories) est dans la fiche étudiants « Projet front-end ».
+## Présentation
 
-## Contenu du kit
+Chez John Doe est une application web permettant aux clients
+d'un restaurant de consulter la carte, rechercher des plats,
+vérifier leur disponibilité, gérer un panier et passer commande.
 
+## Technologies utilisées
+
+- HTML
+- CSS
+- JavaScript
+- Node.js
+- npm
+- Vite
+- ESLint
+- Prettier
+
+## Installation
+
+Cloner le dépôt :
+
+```bash
+git clone https://github.com/Hashidaru978/chez-john-doe-web-5.git
 ```
-chez-john-doe-web/
-├── a-copier/            les fichiers à copier dans votre projet Vite (US-01)
-│   ├── index.html       la page : structure HTML déjà écrite
-│   └── src/
-│       ├── main.js           le point d'entrée : il relie tout (à compléter)
-│       ├── style.css         la feuille de style (fournie, rien à faire)
-│       ├── api/client.js     les appels au serveur (US-03, US-14)
-│       ├── metier/carte.js   filtrer, trier la carte (US-06, US-07)
-│       ├── metier/panier.js  le panier (US-11, US-12)
-│       ├── metier/stockage.js  la sauvegarde du panier (US-13)
-│       ├── ui/carte.js       l'affichage de la carte (US-04, US-05, US-08)
-│       └── ui/panier.js      l'affichage du panier (US-12)
-├── serveur/serveur.js   le serveur d'entraînement (le même qu'au sous-module 2)
-└── donnees/menu.js      les données du restaurant
+
+Accéder au dossier :
+
+```bash
+cd chez-john-doe-web-5
 ```
 
-Chaque fichier indique, en commentaire, **les fonctions à écrire** et **la user story** concernée.
+Installer les dépendances :
 
-## Démarrer (US-01)
+```bash
+npm install
+```
 
-1. Créez le projet Vite **à côté** de ce dossier, puis installez les dépendances :
+## Lancer le projet
 
-   ```bash
-   npm create vite@latest chez-john-doe-web-groupeX -- --template vanilla
-   cd chez-john-doe-web-groupeX
-   npm install
-   ```
-
-2. Supprimez les fichiers d'exemple de Vite : `src/counter.js`, `src/assets/`, et le contenu de `src/`.
-3. Copiez **le contenu** du dossier `a-copier/` dans votre projet (acceptez de remplacer `index.html`).
-4. Copiez aussi les dossiers `serveur/` et `donnees/` à la racine de votre projet.
-5. `npm run dev`, puis ouvrez l'adresse affichée : la page « Chez John Doe » apparaît, encore vide.
-
-## Lancer le serveur d'entraînement
-
-Dans un **deuxième terminal** de VS Code, à laisser ouvert :
+Dans un premier terminal, lancer le serveur d'entraînement :
 
 ```bash
 node serveur/serveur.js
 ```
 
-Il répond sur <http://localhost:3000/api>. Chaque requête s'affiche dans son terminal ;
-une requête annulée apparaît avec ⛔.
+Dans un deuxième terminal, lancer Vite :
 
-| Route                        | Réponse                                                                                                                                 |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `GET /api/plats`             | La carte : `[{ id, nom, categorie, prix, disponible, epice }]`                                                                          |
-| `GET /api/stock/:id`         | `{ platId, quantite }` (≈ 0,8 s) ; 0 si le plat n'est pas disponible                                                                    |
-| `GET /api/recherche?q=…`     | `{ q, resultats: [{ id, nom, prix }] }` ; plus `q` est court, plus c'est lent                                                           |
-| `POST /api/commandes`        | Corps `{ client, lignes: [{ platId, quantite }] }` → 201 et la commande créée (avec son `id`), ou 400 avec `{ erreur, details: [...] }` |
-| `GET /api/instable?echecs=2` | Échoue (503) les 2 premières fois, puis réussit (bonus B-1)                                                                             |
-| `GET /api/lent?ms=6000`      | Répond après 6 s (bonus B-2)                                                                                                            |
+```bash
+npm run dev
+```
 
-Les prix sont en **francs CFA**.
+Ouvrir http://localhost:5173 dans le navigateur.
+
+## Vérifier le code
+
+```bash
+npm run lint
+```
+
+## Formater le code
+
+```bash
+npm run format
+```
+
+## Construire la version de production
+
+```bash
+npm run build
+```
+
+Les fichiers optimisés sont générés dans le dossier dist/.
+
+Pour prévisualiser la version de production :
+
+```bash
+npm run preview
+```
+
+Ouvrir http://localhost:4173 dans le navigateur.
+Le serveur d'entraînement doit rester lancé.
+
+## Configuration de l'API
+
+L'adresse de l'API peut être configurée avec la variable
+d'environnement VITE_API_URL.
+
+Par défaut, l'application utilise /api.
+
+## Structure du projet
+
+- src/api/ : communication avec le serveur.
+- src/metier/ : gestion des données et règles métier.
+- src/ui/ : affichage et interface utilisateur.
+- src/main.js : point d'entrée de l'application.
+- src/style.css : mise en forme du site.
+- serveur/ : serveur d'entraînement.
+- donnees/ : données du restaurant.
+- dist/ : version de production générée.
+
+## Répartition des user stories
+
+| User story | Fonctionnalité                 | Responsable        |
+| ---------- | ------------------------------ | ------------------ |
+| US-01      | Créer le projet                | Sayed Hussein Hadi |
+| US-02      | Linter et formateur            | Sayed Hussein Hadi |
+| US-03      | Relier au serveur              | Sayed Hussein Hadi |
+| US-04      | Afficher la carte              | Sayed Hussein Hadi |
+| US-05      | Chargement et erreurs          | Sayed Hussein Hadi |
+| US-06      | Filtrer par catégorie          | Sayed Hussein Hadi |
+| US-07      | Trier les plats                | Rehuel             |
+| US-08      | Disponibilité                  | Rehuel             |
+| US-09      | Rechercher un plat             | Rehuel             |
+| US-10      | Dernière recherche             | Rehuel             |
+| US-11      | Ajouter au panier              | Rehuel             |
+| US-12      | Afficher et modifier le panier | Rehuel             |
+| US-13      | Conserver le panier            | Courtois David     |
+| US-14      | Envoyer la commande            | Courtois David     |
+| US-15      | Erreurs de la commande         | Courtois David     |
+| US-16      | Version de production          | Courtois David     |
+| US-17      | Anciens navigateurs            | Courtois David     |

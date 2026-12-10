@@ -1,9 +1,8 @@
 // Les appels au serveur d'entraînement.
 // Toutes les requêtes de l'application passent par ce fichier.
 
-// L'adresse de l'API. Grâce au proxy de Vite (US-03), "/api" suffit.
-// US-16 : remplacer par import.meta.env.VITE_API_URL ?? "/api"
-export const API = "/api";
+// US-16 : l'adresse de l'API vient d'une variable d'environnement.
+export const API = import.meta.env.VITE_API_URL ?? "/api";
 
 // Une erreur HTTP (404, 400, 500…)
 export class ErreurHttp extends Error {
