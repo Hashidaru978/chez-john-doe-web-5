@@ -7,7 +7,8 @@ import "./style.css";
 // Décommentez les imports au fur et à mesure des user stories :
 import { API, obtenirJSON } from "./api/client.js";
 // import { envoyerJSON, ErreurHttp } from "./api/client.js";
-// import { listerCategories, filtrerParCategorie, trierPlats } from "./metier/carte.js";
+import { listerCategories, filtrerParCategorie } from "./metier/carte.js";
+// import { trierPlats } from "./metier/carte.js";
 // import { creerPanier } from "./metier/panier.js";
 // import { sauvegarderPanier, chargerPanier } from "./metier/stockage.js";
 import * as uiCarte from "./ui/carte.js";
@@ -22,6 +23,7 @@ let plats = []; // la carte complète, telle que reçue du serveur
 
 // ---------------------------------------------------------------------------
 // US-04 et US-05 : charger la carte
+// US-06 : remplir aussi la liste des catégories.
 // ---------------------------------------------------------------------------
 async function chargerCarte() {
   uiCarte.afficherChargement();
@@ -30,7 +32,11 @@ async function chargerCarte() {
 
   try {
     plats = await obtenirJSON(`${API}/plats`);
-    uiCarte.afficherPlats(plats);
+
+    uiCarte.remplirCategories(listerCategories(plats));
+
+    rafraichirCarte();
+
     chargementReussi = true;
   } catch (erreur) {
     console.error(erreur);
@@ -46,18 +52,22 @@ async function chargerCarte() {
   }
 }
 
-// US-06 : remplir aussi la liste des catégories.
 // US-08 : chargerStocks() sans await.
 
 // ---------------------------------------------------------------------------
 // US-06 et US-07 : réafficher selon le filtre et le tri choisis
 // ---------------------------------------------------------------------------
-// function rafraichirCarte() {
-//   const categorie = uiCarte.selectCategorie.value;
-//   const critere = uiCarte.selectTri.value;
-//   …filtrer, puis trier, puis afficher
-// }
-// uiCarte.selectCategorie.addEventListener("change", rafraichirCarte);
+function rafraichirCarte() {
+  const categorie = uiCarte.selectCategorie.value;
+
+  const platsFiltres = filtrerParCategorie(plats, categorie);
+
+  uiCarte.afficherPlats(platsFiltres);
+}
+
+uiCarte.selectCategorie.addEventListener("change", rafraichirCarte);
+
+// US-07 :
 // uiCarte.selectTri.addEventListener("change", rafraichirCarte);
 
 // ---------------------------------------------------------------------------
